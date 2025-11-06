@@ -90,7 +90,7 @@ async def ensure_agent_binary_installed(
             f"/var/tmp/.5c95f967ca830048/{source.binary}-{resolved_version}-{platform}"
         )
         await sandbox.write_file(binary_path, binary_bytes)
-        await sandbox_exec(sandbox, f"chmod +x {binary_path}")
+        await sandbox_exec(sandbox, f"chmod +x {binary_path}", user="root")
         if source.post_install:
             await sandbox_exec(
                 sandbox, f"{binary_path} {source.post_install}", user=user
